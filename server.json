@@ -1,0 +1,33 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.bulko/cold-email",
+  "title": "Bulko Cold Email and SMTP Relay",
+  "description": "Launch B2B cold email campaigns, verify emails, check suppressions and read classified replies.",
+  "version": "1.0.0",
+  "websiteUrl": "https://bulko.io/en/mcp/",
+  "icons": [
+    {
+      "src": "https://bulko.io/static/v2/logos/bulko.png",
+      "mimeType": "image/png"
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://bulko.io/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <Bulko API key>. Create a key in the Bulko dashboard, API keys.",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/blureshot/bulko-mcp",
+    "source": "github"
+  }
+}

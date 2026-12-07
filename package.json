@@ -1,0 +1,14 @@
+{
+  "name": "bulko-mcp",
+  "version": "1.0.0",
+  "description": "Bulko MCP server: launch cold email campaigns, verify emails, check suppressions and read replies from Claude, Cursor, VS Code and other MCP clients.",
+  "mcpName": "io.bulko/cold-email",
+  "bin": { "bulko-mcp": "bin/bulko-mcp.js" },
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "dependencies": { "mcp-remote": "^0.17.4" },
+  "keywords": ["mcp", "model-context-protocol", "cold-email", "smtp-relay", "email-campaigns", "email-verification", "deliverability", "bulko"],
+  "homepage": "https://bulko.io/en/mcp/",
+  "repository": { "type": "git", "url": "git+https://github.com/blureshot/bulko-mcp.git" },
+  "license": "MIT"
+}
