@@ -1,5 +1,7 @@
 # Bulko MCP server
 
+[![Bulko MCP connector](https://glama.ai/mcp/connectors/io.bulko/cold-email/badges/score.svg)](https://glama.ai/mcp/connectors/io.bulko/cold-email)
+
 Send B2B cold email campaigns, verify addresses, check suppressions and read classified replies from Claude Code, Cursor, VS Code, Windsurf, Codex or any other MCP client. [Bulko](https://bulko.io) is a pay-as-you-go email platform: SMTP relay, campaign platform and email verifier on one account, no subscription.
 
 - **Remote endpoint (Streamable HTTP):** `https://bulko.io/mcp`
