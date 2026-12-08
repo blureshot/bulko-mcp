@@ -91,6 +91,17 @@ This repository contains a small stdio bridge to the hosted server, built on [mc
 
 All work runs on Bulko servers; the bridge only relays MCP messages.
 
+## One-click install
+
+Both links add the server with a placeholder key. After installing, open the MCP settings of your editor and replace `YOUR_BULKO_API_KEY` with your own Bulko API key.
+
+- [Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=bulko&config=eyJ1cmwiOiJodHRwczovL2J1bGtvLmlvL21jcCIsImhlYWRlcnMiOnsiQXV0aG9yaXphdGlvbiI6IkJlYXJlciBZT1VSX0JVTEtPX0FQSV9LRVkifX0%3D)
+- [Add to VS Code](vscode:mcp/install?%7B%22name%22%3A%22bulko%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fbulko.io%2Fmcp%22%2C%22headers%22%3A%7B%22Authorization%22%3A%22Bearer%20YOUR_BULKO_API_KEY%22%7D%7D)
+
+## Agent skill
+
+`skills/bulko/SKILL.md` is an [Agent Skill](https://docs.claude.com/en/docs/claude-code/skills) that teaches an agent when and how to use Bulko: the campaign workflow, the rule to confirm with you before `launch_campaign`, and domain-authentication checks. Copy the `skills/bulko` folder into `~/.claude/skills/` (Claude Code) or your agent's skills directory.
+
 ## Example prompts
 
 - "How many email credits do I have left?"
