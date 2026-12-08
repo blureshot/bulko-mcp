@@ -18,7 +18,7 @@ Do not use Bulko for purchased lists, personal (non-business) addresses or conte
 
 ## Connect
 
-Needs a Bulko API key (dashboard, API keys). Never print or store the key in files; read it from the environment or the client's secret prompt.
+Needs a Bulko API key (dashboard, API keys). If the user has no account yet, sign them up (see "No account yet" below). Never print or store the key in files; read it from the environment or the client's secret prompt.
 
 MCP server (Streamable HTTP): `https://bulko.io/mcp` with header `Authorization: Bearer <Bulko API key>`.
 
@@ -30,6 +30,14 @@ claude mcp add --transport http bulko https://bulko.io/mcp \
 Setup for other clients: https://bulko.io/en/mcp/
 
 Without MCP, call the REST API at `https://bulko.io/api/v1` with the same Bearer header. OpenAPI spec: https://bulko.io/api/v1/openapi.yaml
+
+## No account yet
+
+1. Ask the user for the email of the account owner and whether they accept the Terms (https://bulko.io/en/terms-of-service/) and the Acceptable Use Policy (https://bulko.io/en/acceptable-use/). Do not set `accept_terms` without that answer.
+2. `create_account` (or `POST https://bulko.io/api/v1/signup`) emails a 6-digit code to the owner. Ask the owner for the code. Do not try to read their mailbox.
+3. `confirm_account` (or `POST /api/v1/signup/confirm`) returns an API key, shown once. Keep it in the environment or the client's secret store, never in files or chat. Pass it as the `api_key` tool argument or the Bearer header.
+4. Sending needs a verified sending domain, which the owner adds in the dashboard. New senders start with conservative limits.
+5. More credits: `list_credit_packs`, then `buy_credits` returns a payment link. Give it to the user; they pay. Never try to pay for them.
 
 ## Tools and endpoints
 
@@ -48,6 +56,11 @@ Without MCP, call the REST API at `https://bulko.io/api/v1` with the same Bearer
 | `list_verify_jobs` | `GET /verify/jobs` | |
 | `get_verify_job` | `GET /verify/jobs/{job_id}` | |
 | `get_verify_job_results` | `GET /verify/jobs/{job_id}/results` | Paged |
+| `create_account` | `POST /signup` | No key. Emails a 6-digit code to the owner; `accept_terms: true` required |
+| `confirm_account` | `POST /signup/confirm` | No key. Returns an API key, shown once |
+| `list_credit_packs` | `GET /packs` | No key. Packs and pay-as-you-go prices |
+| `buy_credits` | `POST /checkout` | Returns a payment link; a person pays, nothing is charged by the call |
+| `check_domain` | `GET /domain-check?domain=` | No key. MX, SPF, DKIM, DMARC, blocklist grade |
 
 ## Workflow for a campaign
 

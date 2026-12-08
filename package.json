@@ -1,6 +1,6 @@
 {
   "name": "bulko-mcp",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Bulko MCP server: launch cold email campaigns, verify emails, check suppressions and read replies from Claude, Cursor, VS Code and other MCP clients.",
   "mcpName": "io.bulko/cold-email",
   "bin": { "bulko-mcp": "bin/bulko-mcp.js" },

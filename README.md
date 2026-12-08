@@ -7,7 +7,8 @@ Send B2B cold email campaigns, verify addresses, check suppressions and read cla
 - **Remote endpoint (Streamable HTTP):** `https://bulko.io/mcp`
 - **Official MCP Registry:** `io.bulko/cold-email`
 - **Docs:** https://bulko.io/en/mcp/
-- **Auth:** `Authorization: Bearer <Bulko API key>`. Create a key in the Bulko dashboard under API keys. The key is passed to the Bulko REST API on each call and is not stored by the MCP server.
+- **Auth:** `Authorization: Bearer <Bulko API key>`, or OAuth sign-in in claude.ai and ChatGPT. Create a key in the Bulko dashboard under API keys. The key is passed to the Bulko REST API on each call and is not stored by the MCP server.
+- **No account yet?** Agents can sign up themselves: `create_account` and `confirm_account` need no key (see below).
 
 ## Tools
 
@@ -26,8 +27,26 @@ Send B2B cold email campaigns, verify addresses, check suppressions and read cla
 | `list_verify_jobs` | Recent verification jobs with status and counts | Read |
 | `get_verify_job` | Status and counts of one job | Read |
 | `get_verify_job_results` | Per-address results, page by page | Read |
+| `create_account` | Step 1 of sign-up, no key needed: emails a 6-digit code to the owner (`accept_terms: true` required) | Write |
+| `confirm_account` | Step 2, no key needed: checks the code and returns an API key, shown once | Write |
+| `list_credit_packs` | Credit packs and pay-as-you-go prices, no key needed | Read |
+| `buy_credits` | Returns a Stripe payment link for a pack or an amount; charges nothing, a person pays | Write |
+| `check_domain` | MX, SPF, DKIM, DMARC and blocklist grade of any domain, no key needed | Read |
 
 `launch_campaign` is annotated as destructive, and the server instructs the assistant to confirm the subject, body and recipient count with you before sending. Read-only tools carry `readOnlyHint`, so clients can run them without a prompt.
+
+## Agents can sign up themselves
+
+No captcha. The account owner only types a 6-digit code from an email.
+
+1. `create_account` with the owner's email and `accept_terms: true` (the owner accepts the [Terms](https://bulko.io/en/terms-of-service/) and the [Acceptable Use Policy](https://bulko.io/en/acceptable-use/)). The tool needs no key or sign-in.
+2. Ask the owner for the code from the email "Your Bulko code", then `confirm_account` returns an API key (shown once). New accounts get the same welcome credits as the website sign-up; an existing account gets an extra key and no extra credits.
+3. Pass the key as the `api_key` argument of the other tools, or as the `Authorization: Bearer` header.
+4. `list_credit_packs`, then `buy_credits` returns a payment link that a person opens to pay.
+
+Sending is unchanged: a sending domain must be verified in the dashboard, new senders start with conservative limits, and content checks apply. Limits: a code is valid for 15 minutes with 5 attempts, 3 codes per address and 5 per IP per hour; disposable addresses are refused.
+
+The same flow over REST: `POST /api/v1/signup`, `POST /api/v1/signup/confirm`, `GET /api/v1/packs`, `POST /api/v1/checkout` ([OpenAPI](https://bulko.io/api/v1/openapi.yaml)). Discovery: [mcp.json](https://bulko.io/.well-known/mcp.json), [server-card.json](https://bulko.io/.well-known/mcp/server-card.json), [agent-card.json](https://bulko.io/.well-known/agent-card.json).
 
 ## Connect
 
