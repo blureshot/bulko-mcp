@@ -92,6 +92,14 @@ bearer_token_env_var = "BULKO_API_KEY"
 
 Windsurf and Claude Desktop: https://bulko.io/en/mcp/
 
+### Gemini CLI
+
+```bash
+gemini extensions install https://github.com/blureshot/bulko-mcp
+```
+
+The extension manifest `gemini-extension.json` connects Gemini CLI to the remote endpoint. Pass your key as the `api_key` argument of a tool, or let the assistant create an account with `create_account` and `confirm_account`.
+
 ### Local stdio (for clients without remote MCP support)
 
 This repository contains a small stdio bridge to the hosted server, built on [mcp-remote](https://github.com/geelen/mcp-remote):

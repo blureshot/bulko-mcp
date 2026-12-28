@@ -1,0 +1,10 @@
+{
+  "name": "bulko",
+  "description": "Bulko: send email campaigns to your own lists, verify addresses, check suppressions and read classified replies.",
+  "version": "1.1.0",
+  "mcpServers": {
+    "bulko": {
+      "httpUrl": "https://bulko.io/mcp"
+    }
+  }
+}
